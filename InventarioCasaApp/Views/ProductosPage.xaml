@@ -1,0 +1,62 @@
+<!-- Views/ProductosPage.xaml -->
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             x:Class="InventarioCasaApp.Views.ProductosPage"
+             Title="Productos">
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="➕ Nuevo"
+                    Clicked="OnNuevoClicked"
+                    HorizontalOptions="FillAndExpand" />
+            <Button Text="📦 Inventario"
+                    Clicked="OnInventarioClicked"
+                    HorizontalOptions="FillAndExpand" />
+            <Button Text="⏰ Caducidad"
+                    Clicked="OnCaducidadClicked"
+                    HorizontalOptions="FillAndExpand" />
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="ListaProductos"
+                        SelectionMode="Single">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Códigos"
+                                           BackgroundColor="DarkBlue"
+                                           Invoked="OnCodigosClicked"/>
+                                <SwipeItem Text="Eliminar"
+                                           BackgroundColor="Red"
+                                           Invoked="OnEliminarClicked"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Grid Padding="10"
+                              ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto">
+
+                            <Label Text="{Binding Nombre}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"/>
+
+                            <Label Text="{Binding Cantidad}"
+                                   Grid.Column="1"
+                                   TextColor="Green"
+                                   FontSize="18"/>
+
+                            <Label Text="{Binding Descripcion}"
+                                   Grid.Row="1"
+                                   Grid.ColumnSpan="2"
+                                   TextColor="Gray"/>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

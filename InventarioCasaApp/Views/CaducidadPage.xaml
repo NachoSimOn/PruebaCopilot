@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             x:Class="InventarioCasaApp.Views.CaducidadPage"
+             Title="Caducidad">
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <!-- Selector de días -->
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Avisar con"
+                   VerticalOptions="Center"/>
+            <Picker x:Name="DiasPicker"
+                    SelectedIndexChanged="OnDiasChanged"
+                    WidthRequest="120">
+                <x:String>3 días</x:String>
+                <x:String>7 días</x:String>
+                <x:String>14 días</x:String>
+            </Picker>
+        </HorizontalStackLayout>
+
+        <!-- Lista de productos -->
+        <CollectionView x:Name="ListaCaducidades"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay productos próximos a caducar"
+                       HorizontalOptions="Center"
+                       TextColor="Gray"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10"
+                           Margin="0,4"
+                           CornerRadius="10"
+                           BorderColor="LightGray">
+
+                        <VerticalStackLayout>
+
+                            <Label Text="{Binding Nombre}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"/>
+
+                            <Label Text="{Binding FechaCaducidad,
+                                   StringFormat='Caduca: {0:dd/MM/yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="{Binding EsCaducado,
+                                       Converter={StaticResource CaducidadColorConverter}}"/>
+
+                            <Label Text="{Binding Cantidad,
+                                   StringFormat='Cantidad: {0}'}"
+                                   FontSize="13"
+                                   TextColor="Gray"/>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
